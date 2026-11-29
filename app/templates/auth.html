@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ mode }} to CareBridge HMS</h1>
+  <form method="post">
+    <label>Username<input name="username" minlength="3" required autocomplete="username"></label>
+    <label>Password<input name="password" type="password" minlength="4" required autocomplete="{{ 'new-password' if mode == 'Register' else 'current-password' }}"></label>
+    <button type="submit">{{ mode }}</button>
+  </form>
+  <p>{% if mode == 'Login' %}New staff? <a href="{{ url_for('auth.register') }}">Register</a>{% else %}Already registered? <a href="{{ url_for('auth.login') }}">Login</a>{% endif %}</p>
+</section>
+{% endblock %}
